@@ -6,6 +6,18 @@ most recent to least recent.
 `nix:` means that the change was related to the Nix library part of `nci`.
 ~~`cargo-toml:` means that the change was related to the `Cargo.toml` attribute part of `nci`.~~
 
+## 18-12-2026
+
+- nix: `drvConfig` and `depsDrvConfig` options are now modules (`deferredModule`) instead of attribute sets.
+  - Definitions merge like modules do, so that multiple modules can add `imports`, definitions, etc. You can also specify an "anonymous" module that's just a function.
+  - **Breaking:** priorities such as `mkDefault` or `mkForce` in your definitions now compete/combine with the definitions in the same option of the project, crate, profiles and targets, and with those of nci and dream2nix.
+    Make sure your definitions still have the intended effect. Increase their priority if needed. Match the existing priorities if you want merging behavior.
+  - **Breaking:** the option's value can no longer be read as an attribute set, as in `config.nci.crates.<name>.drvConfig.env`.
+    The values that a package is built with are in `config.nci.outputs.<name>.packages.<profile>.config`, such as `config.nci.outputs.<name>.packages.release.config.env`.
+    If you were reading from `drvConfig` for a purpose that is local to the package, define a module instead.
+    If you were referring to it to reuse a default value, then ideally, rely on definition merging instead, by matching the other definition's priority.
+    If none of the above worked out, you may achieve sharing by declaring a new option of your own.
+
 ## 15-11-2024
 
 - nix: `toolchains.<build/shell>` attributes were removed and replaced with `toolchains.mkBuild` and `toolchains.mkShell` respectively.

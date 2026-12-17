@@ -3,14 +3,14 @@
   t = l.types;
   mkDrvConfig = optName: desc:
     l.mkOption {
-      type = t.attrsOf t.anything;
+      type = t.deferredModule;
       default = {};
       description = ''
         ${desc}
         `mkDerivation` options must be defined under the `mkDerivation` attribute.
         Environment variables and non-mkDerivation options must be defined under the `env` attribute.
-        This is passed to `dream2nix` as is, so you could also define any other dream2nix module options here (eg. `rust-crane`).
-        The definitions of this option combine with the `${optName}` definitions of the project and the crate, of the profile and target being built, and with the modules built into nci and dream2nix.
+        This is a `dream2nix` module, so you can also define any other dream2nix module options here (e.g. `rust-crane`), write it as a function, or give it `imports`.
+        Its definitions merge like modules do. They will combine with the `${optName}` modules from the project, crate, profiles and targets, and with those built into nci and dream2nix.
       '';
       example = l.literalExpression ''
         {
