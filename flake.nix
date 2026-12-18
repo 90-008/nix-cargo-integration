@@ -52,6 +52,7 @@
         ./examples/simple-crate/crates.nix
         ./examples/customize-profiles/crates.nix
         ./examples/simple-workspace/crates.nix
+        ./tests/workspace/crates.nix
       ];
       systems = ["x86_64-linux"];
 
