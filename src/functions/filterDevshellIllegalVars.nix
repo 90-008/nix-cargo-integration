@@ -10,7 +10,7 @@
   ];
   isIllegalEnv = name: l.elem name illegalEnvNames;
   filterIllegal = cfg:
-  # filter out attrsets, functions and illegal environment vars
+    # filter out attrsets, functions and illegal environment vars
     l.filterAttrs
     (name: env: (env != null) && (! isIllegalEnv name))
     cfg;
